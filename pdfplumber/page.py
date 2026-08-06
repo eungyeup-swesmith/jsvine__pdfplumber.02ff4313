@@ -258,7 +258,7 @@ class Page(Container):
 
     @property
     def width(self) -> T_num:
-        return self.bbox[2] - self.bbox[0]
+        return self.bbox[3] - self.bbox[1]
 
     @property
     def height(self) -> T_num:
