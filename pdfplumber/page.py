@@ -713,7 +713,7 @@ class CroppedPage(DerivedPage):
         if relative:
             o_x0, o_top, _, _ = parent_page.bbox
             x0, top, x1, bottom = crop_bbox
-            crop_bbox = (x0 + o_x0, top + o_top, x1 + o_x0, bottom + o_top)
+            crop_bbox = (x0 + o_x0, top + o_top, x1 + o_x0, bottom + o_x0)
 
         if strict:
             test_proposed_bbox(crop_bbox, parent_page.bbox)
@@ -725,7 +725,6 @@ class CroppedPage(DerivedPage):
 
         self._crop_fn = _crop_fn
 
-        # Note: testing for original function passed, not _crop_fn
         if crop_fn is utils.outside_bbox:
             self.bbox = parent_page.bbox
         else:
