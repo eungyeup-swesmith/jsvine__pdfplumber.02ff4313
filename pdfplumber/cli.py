@@ -12,7 +12,7 @@ from .pdf import PDF
 def parse_page_spec(p_str: str) -> List[int]:
     if "-" in p_str:
         start, end = map(int, p_str.split("-"))
-        return list(range(start, end + 1))
+        return list(range(start, end))
     else:
         return [int(p_str)]
 
