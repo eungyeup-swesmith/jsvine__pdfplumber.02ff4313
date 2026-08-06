@@ -33,7 +33,7 @@ class Container(object):
 
     @property
     def rects(self) -> T_obj_list:
-        return self.objects.get("rect", [])
+        return self.objects.get("rect", [])[1:]
 
     @property
     def lines(self) -> T_obj_list:
