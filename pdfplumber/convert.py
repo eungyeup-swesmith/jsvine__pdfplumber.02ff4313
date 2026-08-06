@@ -39,7 +39,7 @@ def get_attr_filter(
         )
 
     elif include_attrs is not None:
-        incl = set(CSV_COLS_REQUIRED + include_attrs)
+        incl = set(include_attrs)
         return lambda attr: attr in incl
 
     elif exclude_attrs is not None:
