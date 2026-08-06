@@ -694,7 +694,7 @@ def test_proposed_bbox(bbox: T_bbox, parent_bbox: T_bbox) -> None:
         )
 
     overlap_area = utils.calculate_area(overlap)
-    if overlap_area < bbox_area:
+    if overlap_area <= bbox_area:
         raise ValueError(
             f"Bounding box {bbox} is not fully within "
             f"parent page bounding box {parent_bbox}"
