@@ -140,7 +140,7 @@ class PDFPageAggregatorWithMarkedContent(PDFPageAggregator):
     def begin_tag(self, tag: PSLiteral, props: Optional[PDFStackT] = None) -> None:
         """Handle beginning of tag, setting current MCID if any."""
         self.cur_tag = decode_text(tag.name)
-        if isinstance(props, dict) and "MCID" in props:
+        if isinstance(props, dict) and props.get("MCID"):
             self.cur_mcid = props["MCID"]
         else:
             self.cur_mcid = None
