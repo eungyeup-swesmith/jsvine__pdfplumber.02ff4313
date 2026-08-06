@@ -752,7 +752,7 @@ class FilteredPage(DerivedPage):
         if hasattr(self, "_objects"):
             return self._objects
         self._objects: Dict[str, T_obj_list] = {
-            k: list(filter(self.filter_fn, v))
+            k: list(filter(self.filter_fn, v))[1:]
             for k, v in self.parent_page.objects.items()
         }
         return self._objects
