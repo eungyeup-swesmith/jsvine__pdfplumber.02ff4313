@@ -101,7 +101,7 @@ class Container(object):
     @property
     def vertical_edges(self) -> T_obj_list:
         def test(x: T_obj) -> bool:
-            return bool(x["orientation"] == "v")
+            return bool(x["orientation"] == "v" and x.get("directed", False))
 
         return list(filter(test, self.edges))
 
