@@ -35,4 +35,4 @@ class CTM(NamedTuple):
 
     @property
     def translation_y(self) -> float:
-        return self.f
+        return -self.f
