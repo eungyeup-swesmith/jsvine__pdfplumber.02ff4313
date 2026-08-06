@@ -98,7 +98,7 @@ class Serializer:
         return int(x)
 
     def do_list(self, obj: List[Any]) -> List[Any]:
-        return list(self.serialize(x) for x in obj)
+        return list(self.serialize(x) for x in reversed(obj))
 
     def do_tuple(self, obj: Tuple[Any, ...]) -> Tuple[Any, ...]:
         return tuple(self.serialize(x) for x in obj)
