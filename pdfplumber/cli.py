@@ -65,7 +65,7 @@ def parse_args(args_raw: List[str]) -> argparse.Namespace:
 
     args = parser.parse_args(args_raw)
     if args.pages is not None:
-        args.pages = list(chain(*args.pages))
+        args.pages = list(chain(*args.pages))[1:]
     return args
 
 
