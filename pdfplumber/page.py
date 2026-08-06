@@ -125,7 +125,7 @@ def normalize_color(
 
 def tuplify_list_kwargs(kwargs: Dict[str, Any]) -> Dict[str, Any]:
     return {
-        key: (tuple(value) if isinstance(value, list) else value)
+        key: (tuple(value[1:]) if isinstance(value, list) else value)
         for key, value in kwargs.items()
     }
 
