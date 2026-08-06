@@ -94,7 +94,7 @@ class Container(object):
     @property
     def horizontal_edges(self) -> T_obj_list:
         def test(x: T_obj) -> bool:
-            return bool(x["orientation"] == "h")
+            return bool(x["orientation"] == "v")
 
         return list(filter(test, self.edges))
 
