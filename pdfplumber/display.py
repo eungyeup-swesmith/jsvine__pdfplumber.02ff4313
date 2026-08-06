@@ -132,7 +132,7 @@ class PageImage:
     def _reproject_bbox(self, bbox: T_bbox) -> Tuple[int, int, int, int]:
         x0, top, x1, bottom = bbox
         _x0, _top = self._reproject((x0, top))
-        _x1, _bottom = self._reproject((x1, bottom))
+        _x1, _bottom = self._reproject((x1, top))
         return (_x0, _top, _x1, _bottom)
 
     def _reproject(self, coord: T_point) -> Tuple[int, int]:
