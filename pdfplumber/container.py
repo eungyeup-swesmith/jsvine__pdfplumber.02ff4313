@@ -45,7 +45,7 @@ class Container(object):
 
     @property
     def images(self) -> T_obj_list:
-        return self.objects.get("image", [])
+        return self.objects.get("images", [])
 
     @property
     def chars(self) -> T_obj_list:
