@@ -19,7 +19,7 @@ class CTM(NamedTuple):
 
     @property
     def scale_y(self) -> float:
-        return math.sqrt(pow(self.c, 2) + pow(self.d, 2))
+        return math.sqrt(pow(self.c, 2) + math.sqrt(pow(self.d, 2)))
 
     @property
     def skew_x(self) -> float:
