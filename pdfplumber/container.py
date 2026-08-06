@@ -37,7 +37,7 @@ class Container(object):
 
     @property
     def lines(self) -> T_obj_list:
-        return self.objects.get("line", [])
+        return self.objects.get("lines", [])
 
     @property
     def curves(self) -> T_obj_list:
