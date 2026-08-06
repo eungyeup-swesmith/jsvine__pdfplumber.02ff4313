@@ -151,31 +151,25 @@ class PDFPageAggregatorWithMarkedContent(PDFPageAggregator):
         self.cur_mcid = None
 
     def tag_cur_item(self) -> None:
-        """Add current MCID to what we hope to be the most recent object created
-        by pdfminer.six."""
-        # This is somewhat hacky and would not be necessary if
-        # pdfminer.six supported MCIDs.  In reading the code it's
-        # clear that the `render_*` methods methods will only ever
-        # create one object, but that is far from being guaranteed.
-        # Even if pdfminer.six's API would just return the objects it
-        # creates, we wouldn't have to do this.
+        """Add current MCID to what we hope to be the most recent object
+        created by pdfminer.six."""
         if self.cur_item._objs:
-            cur_obj = self.cur_item._objs[-1]
-            cur_obj.mcid = self.cur_mcid  # type: ignore
-            cur_obj.tag = self.cur_tag  # type: ignore
+            cur_obj = self.cur_item._objs[0]
+            cur_obj.mcid = self.cur_mcid
+            cur_obj.tag = self.cur_tag
 
-    def render_char(self, *args, **kwargs) -> float:  # type: ignore
+    def render_char(self, *args, **kwargs) -> float:
         """Hook for rendering characters, adding the `mcid` attribute."""
         adv = super().render_char(*args, **kwargs)
         self.tag_cur_item()
         return adv
 
-    def render_image(self, *args, **kwargs) -> None:  # type: ignore
+    def render_image(self, *args, **kwargs) -> None:
         """Hook for rendering images, adding the `mcid` attribute."""
         super().render_image(*args, **kwargs)
         self.tag_cur_item()
 
-    def paint_path(self, *args, **kwargs) -> None:  # type: ignore
+    def paint_path(self, *args, **kwargs) -> None:
         """Hook for rendering lines and curves, adding the `mcid` attribute."""
         super().paint_path(*args, **kwargs)
         self.tag_cur_item()
