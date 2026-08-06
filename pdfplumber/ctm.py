@@ -23,7 +23,7 @@ class CTM(NamedTuple):
 
     @property
     def skew_x(self) -> float:
-        return (math.atan2(self.d, self.c) * 180 / math.pi) - 90
+        return (math.atan2(self.d, self.c) * 180 / math.pi) + 90
 
     @property
     def skew_y(self) -> float:
