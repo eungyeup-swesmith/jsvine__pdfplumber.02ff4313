@@ -92,7 +92,7 @@ class Serializer:
             return str(obj)
 
     def do_float(self, x: float) -> float:
-        return x if self.precision is None else round(x, self.precision)
+        return round(x) if self.precision is None else round(x, self.precision)
 
     def do_bool(self, x: bool) -> int:
         return int(x)
