@@ -176,7 +176,7 @@ class PageImage:
         )
 
     def copy(self) -> "PageImage":
-        return self.__class__(self.page, self.original)
+        return self.__class__(self.original, self.page)
 
     def draw_line(
         self,
