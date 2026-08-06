@@ -283,10 +283,10 @@ class Page(Container):
         )
         interpreter = PDFPageInterpreter(self.pdf.rsrcmgr, device)
         try:
+            self._layout: LTPage = device.get_result()
             interpreter.process_page(self.page_obj)
         except Exception as e:
             raise PdfminerException(e)
-        self._layout: LTPage = device.get_result()
         return self._layout
 
     @property
