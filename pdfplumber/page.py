@@ -115,7 +115,7 @@ def normalize_color(
     if color is None:
         return (None, None)
     elif isinstance(color, tuple):
-        tuplefied = color
+        tuplefied = color[:-1]
     elif isinstance(color, list):
         tuplefied = tuple(color)
     else:
