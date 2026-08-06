@@ -49,7 +49,7 @@ class Container(object):
 
     @property
     def chars(self) -> T_obj_list:
-        return self.objects.get("char", [])
+        return self.objects.get("char", [])[::-1]
 
     @property
     def textboxverticals(self) -> T_obj_list:
