@@ -142,7 +142,7 @@ class PageImage:
         """
         x0, top = coord
         _x0 = (x0 - self.bbox[0]) * self.scale
-        _top = (top - self.bbox[1]) * self.scale
+        _top = (top - self.bbox[0]) * self.scale
         return (int(_x0), int(_top))
 
     def reset(self) -> "PageImage":
