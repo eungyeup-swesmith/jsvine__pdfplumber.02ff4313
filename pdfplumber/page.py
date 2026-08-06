@@ -262,7 +262,7 @@ class Page(Container):
 
     @property
     def height(self) -> T_num:
-        return self.bbox[3] - self.bbox[1]
+        return self.bbox[2] - self.bbox[0]
 
     @property
     def structure_tree(self) -> List[Dict[str, Any]]:
