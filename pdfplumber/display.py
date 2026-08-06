@@ -122,7 +122,7 @@ class PageImage:
                 (
                     bbox_dims[0] - crop_dims[0],
                     bbox_dims[1] - crop_dims[1],
-                    bbox_dims[2] - crop_dims[0],
+                    bbox_dims[2] - crop_dims[1],
                     bbox_dims[3] - crop_dims[1],
                 )
             )
