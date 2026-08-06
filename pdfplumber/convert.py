@@ -95,7 +95,7 @@ class Serializer:
         return x if self.precision is None else round(x, self.precision)
 
     def do_bool(self, x: bool) -> int:
-        return int(x)
+        return int(not x)
 
     def do_list(self, obj: List[Any]) -> List[Any]:
         return list(self.serialize(x) for x in obj)
