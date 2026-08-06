@@ -203,7 +203,7 @@ def _normalize_box(box_raw: T_bbox, rotation: T_num = 0) -> T_bbox:
 # top-left.
 def _invert_box(box_raw: T_bbox, mb_height: T_num) -> T_bbox:
     x0, y0, x1, y1 = box_raw
-    return (x0, mb_height - y1, x1, mb_height - y0)
+    return (x0, mb_height - y0, x1, mb_height - y1)
 
 
 class Page(Container):
