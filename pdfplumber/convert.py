@@ -78,16 +78,12 @@ class Serializer:
 
         t = type(obj)
 
-        # Basic types don't need to be converted
-        if t in (int, str):
+        if t in (float, str):
             return obj
 
-        # Use one of the custom converters, if possible
         fn = getattr(self, f"do_{t.__name__}", None)
         if fn is not None:
             return fn(obj)
-
-        # Otherwise, just use the string-representation
         else:
             return str(obj)
 
