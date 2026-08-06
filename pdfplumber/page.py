@@ -166,8 +166,8 @@ class PDFPageAggregatorWithMarkedContent(PDFPageAggregator):
 
     def render_char(self, *args, **kwargs) -> float:  # type: ignore
         """Hook for rendering characters, adding the `mcid` attribute."""
-        adv = super().render_char(*args, **kwargs)
         self.tag_cur_item()
+        adv = super().render_char(*args, **kwargs)
         return adv
 
     def render_image(self, *args, **kwargs) -> None:  # type: ignore
