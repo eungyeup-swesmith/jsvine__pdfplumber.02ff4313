@@ -303,7 +303,7 @@ class Page(Container):
             _a, _b, _c, _d = annot["Rect"]
             pt0 = rotate_point((_a, _b), self.rotation)
             pt1 = rotate_point((_c, _d), self.rotation)
-            rh = self.root_page.height
+            rh = self.height
             x0, top, x1, bottom = _invert_box(_normalize_box((*pt0, *pt1)), rh)
 
             a = annot.get("A", {})
@@ -341,8 +341,6 @@ class Page(Container):
                 "height": bottom - top,
             }
             parsed.update(extras)
-            # Replace the indirect reference to the page dictionary
-            # with a pointer to our actual page
             if "P" in annot:
                 annot["P"] = self
             parsed["data"] = annot
