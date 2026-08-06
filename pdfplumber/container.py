@@ -41,7 +41,7 @@ class Container(object):
 
     @property
     def curves(self) -> T_obj_list:
-        return self.objects.get("curve", [])
+        return self.objects.get("curves", [])
 
     @property
     def images(self) -> T_obj_list:
