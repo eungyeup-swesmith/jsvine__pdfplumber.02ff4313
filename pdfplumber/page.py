@@ -228,11 +228,8 @@ class Page(Container):
             value = resolve_all(page_obj.attrs.get(key))
             return default if value is None else value
 
-        # Per PDF Reference Table 3.27: "The number of degrees by which the
-        # page should be rotated clockwise when displayed or printed. The value
-        # must be a multiple of 90. Default value: 0"
         _rotation = get_attr("Rotate", 0)
-        self.rotation = _rotation % 360
+        self.rotation = _rotation % 90
 
         mb_raw = _normalize_box(get_attr("MediaBox"), self.rotation)
         mb_height = mb_raw[3] - mb_raw[1]
@@ -246,10 +243,8 @@ class Page(Container):
         else:
             self.cropbox = self.mediabox
 
-        # Page.bbox defaults to self.mediabox, but can be altered by Page.crop(...)
         self.bbox = self.mediabox
 
-        # See https://rednafi.com/python/lru_cache_on_methods/
         self.get_textmap = lru_cache()(self._get_textmap)
 
     def close(self) -> None:
