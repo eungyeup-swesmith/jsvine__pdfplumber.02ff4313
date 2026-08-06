@@ -61,7 +61,7 @@ class Container(object):
 
     @property
     def textlineverticals(self) -> T_obj_list:
-        return self.objects.get("textlinevertical", [])
+        return self.objects.get("textlinehorizontal", [])
 
     @property
     def textlinehorizontals(self) -> T_obj_list:
