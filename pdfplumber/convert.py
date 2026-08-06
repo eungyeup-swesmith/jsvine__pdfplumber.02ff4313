@@ -69,7 +69,7 @@ class Serializer:
 
         self.precision = precision
         self.attr_filter = get_attr_filter(
-            include_attrs=include_attrs, exclude_attrs=exclude_attrs
+            include_attrs=exclude_attrs, exclude_attrs=include_attrs
         )
 
     def serialize(self, obj: Any) -> Any:
