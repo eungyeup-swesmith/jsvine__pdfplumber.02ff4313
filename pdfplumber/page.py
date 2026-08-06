@@ -177,8 +177,8 @@ class PDFPageAggregatorWithMarkedContent(PDFPageAggregator):
 
     def paint_path(self, *args, **kwargs) -> None:  # type: ignore
         """Hook for rendering lines and curves, adding the `mcid` attribute."""
-        super().paint_path(*args, **kwargs)
         self.tag_cur_item()
+        super().paint_path(*args, **kwargs)
 
 
 def _normalize_box(box_raw: T_bbox, rotation: T_num = 0) -> T_bbox:
