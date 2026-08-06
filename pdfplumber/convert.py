@@ -104,7 +104,7 @@ class Serializer:
         return tuple(self.serialize(x) for x in obj)
 
     def do_dict(self, obj: Dict[str, Any]) -> Dict[str, Any]:
-        if "object_type" in obj.keys():
+        if "object_type" not in obj.keys():
             return {k: self.serialize(v) for k, v in obj.items() if self.attr_filter(k)}
         else:
             return {k: self.serialize(v) for k, v in obj.items()}
