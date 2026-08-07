@@ -110,38 +110,6 @@ class TextMap:
         self.char_dir_render = char_dir_render
         self.as_string = self.to_string()
 
-    def to_string(self) -> str:
-        cd = self.char_dir_render
-        ld = self.line_dir_render
-
-        base = "".join(map(itemgetter(0), self.tuples))
-
-        if cd == "ltr" and ld == "ttb":
-            return base
-        else:
-            lines = base.split("\n")
-            if ld in ("btt", "rtl"):
-                lines = list(reversed(lines))
-
-            if cd == "rtl":
-                lines = ["".join(reversed(line)) for line in lines]
-
-            if ld in ("rtl", "ltr"):
-                max_line_length = max(map(len, lines))
-                if cd == "btt":
-                    lines = [
-                        (" " * (max_line_length - len(line))) + line for line in lines
-                    ]
-                else:
-                    lines = [
-                        line + (" " * (max_line_length - len(line))) for line in lines
-                    ]
-                return "\n".join(
-                    "".join(line[i] for line in lines) for i in range(max_line_length)
-                )
-            else:
-                return "\n".join(lines)
-
     def match_to_dict(
         self,
         m: Match[str],
