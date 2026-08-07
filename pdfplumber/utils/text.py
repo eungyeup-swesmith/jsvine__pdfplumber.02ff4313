@@ -590,54 +590,6 @@ class WordExtractor:
             or abs(cy - ay) > y
         )
 
-    def iter_chars_to_words(
-        self,
-        ordered_chars: T_obj_iter,
-        direction: T_dir,
-    ) -> Generator[T_obj_list, None, None]:
-        current_word: T_obj_list = []
-
-        def start_next_word(
-            new_char: Optional[T_obj],
-        ) -> Generator[T_obj_list, None, None]:
-            nonlocal current_word
-
-            if current_word:
-                yield current_word
-
-            current_word = [] if new_char is None else [new_char]
-
-        xt = self.x_tolerance
-        xtr = self.x_tolerance_ratio
-        yt = self.y_tolerance
-        ytr = self.y_tolerance_ratio
-
-        for char in ordered_chars:
-            text = char["text"]
-
-            if not self.keep_blank_chars and text.isspace():
-                yield from start_next_word(None)
-
-            elif text in self.split_at_punctuation:
-                yield from start_next_word(char)
-                yield from start_next_word(None)
-
-            elif current_word and self.char_begins_new_word(
-                current_word[-1],
-                char,
-                direction,
-                x_tolerance=(xt if xtr is None else xtr * current_word[-1]["size"]),
-                y_tolerance=(yt if ytr is None else ytr * current_word[-1]["size"]),
-            ):
-                yield from start_next_word(char)
-
-            else:
-                current_word.append(char)
-
-        # Finally, after all chars processed
-        if current_word:
-            yield current_word
-
     def iter_chars_to_lines(
         self, chars: T_obj_iter
     ) -> Generator[Tuple[T_obj_list, T_dir], None, None]:
@@ -660,22 +612,6 @@ class WordExtractor:
             # Sort within line
             chars_sorted = sorted(sc, key=char_sort_key)
             yield (chars_sorted, char_dir)
-
-    def iter_extract_tuples(
-        self, chars: T_obj_iter
-    ) -> Generator[Tuple[T_obj, T_obj_list], None, None]:
-        grouping_key = itemgetter("upright", *self.extra_attrs)
-        grouped_chars = itertools.groupby(chars, grouping_key)
-
-        for keyvals, char_group in grouped_chars:
-            line_groups = (
-                [(char_group, self.char_dir)]
-                if self.use_text_flow
-                else self.iter_chars_to_lines(char_group)
-            )
-            for line_chars, direction in line_groups:
-                for word_chars in self.iter_chars_to_words(line_chars, direction):
-                    yield (self.merge_chars(word_chars), word_chars)
 
     def extract_wordmap(self, chars: T_obj_iter) -> WordMap:
         return WordMap(list(self.iter_extract_tuples(chars)))
