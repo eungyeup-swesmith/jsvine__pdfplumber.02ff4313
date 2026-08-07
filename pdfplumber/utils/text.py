@@ -667,16 +667,6 @@ class WordExtractor:
         grouping_key = itemgetter("upright", *self.extra_attrs)
         grouped_chars = itertools.groupby(chars, grouping_key)
 
-        for keyvals, char_group in grouped_chars:
-            line_groups = (
-                [(char_group, self.char_dir)]
-                if self.use_text_flow
-                else self.iter_chars_to_lines(char_group)
-            )
-            for line_chars, direction in line_groups:
-                for word_chars in self.iter_chars_to_words(line_chars, direction):
-                    yield (self.merge_chars(word_chars), word_chars)
-
     def extract_wordmap(self, chars: T_obj_iter) -> WordMap:
         return WordMap(list(self.iter_extract_tuples(chars)))
 
