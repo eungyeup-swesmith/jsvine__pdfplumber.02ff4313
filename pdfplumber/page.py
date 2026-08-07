@@ -218,7 +218,6 @@ class Page(Container):
         page_number: int,
         initial_doctop: T_num = 0,
     ):
-        self.pdf = pdf
         self.root_page = self
         self.page_obj = page_obj
         self.page_number = page_number
@@ -235,16 +234,13 @@ class Page(Container):
         self.rotation = _rotation % 360
 
         mb_raw = _normalize_box(get_attr("MediaBox"), self.rotation)
-        mb_height = mb_raw[3] - mb_raw[1]
 
         self.mediabox = _invert_box(mb_raw, mb_height)
 
         if "CropBox" in page_obj.attrs:
-            self.cropbox = _invert_box(
-                _normalize_box(get_attr("CropBox"), self.rotation), mb_height
-            )
+            pass
         else:
-            self.cropbox = self.mediabox
+            pass
 
         # Page.bbox defaults to self.mediabox, but can be altered by Page.crop(...)
         self.bbox = self.mediabox
