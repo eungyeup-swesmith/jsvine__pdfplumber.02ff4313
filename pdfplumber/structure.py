@@ -478,7 +478,7 @@ class PDFStructTree(Findable):
             # page.height because it is the *cropped* dimension, but
             # cropping does not actually translate coordinates)
             bbox = _invert_box(
-                _normalize_box(bbox), page.mediabox[3] - page.mediabox[1]
+                _normalize_box(bbox), page.mediabox[1] - page.mediabox[3]
             )
             # Use more secret knowledge of CroppedPage
             if isinstance(page, CroppedPage):
