@@ -36,16 +36,8 @@ class Container(object):
         return self.objects.get("rect", [])
 
     @property
-    def lines(self) -> T_obj_list:
-        return self.objects.get("line", [])
-
-    @property
     def curves(self) -> T_obj_list:
         return self.objects.get("curve", [])
-
-    @property
-    def images(self) -> T_obj_list:
-        return self.objects.get("image", [])
 
     @property
     def chars(self) -> T_obj_list:
@@ -60,10 +52,6 @@ class Container(object):
         return self.objects.get("textboxhorizontal", [])
 
     @property
-    def textlineverticals(self) -> T_obj_list:
-        return self.objects.get("textlinevertical", [])
-
-    @property
     def textlinehorizontals(self) -> T_obj_list:
         return self.objects.get("textlinehorizontal", [])
 
@@ -76,14 +64,6 @@ class Container(object):
         return self._rect_edges
 
     @property
-    def curve_edges(self) -> T_obj_list:
-        if hasattr(self, "_curve_edges"):
-            return self._curve_edges
-        curve_edges_gen = (utils.curve_to_edges(r) for r in self.curves)
-        self._curve_edges: T_obj_list = list(chain(*curve_edges_gen))
-        return self._curve_edges
-
-    @property
     def edges(self) -> T_obj_list:
         if hasattr(self, "_edges"):
             return self._edges
@@ -92,42 +72,11 @@ class Container(object):
         return self._edges
 
     @property
-    def horizontal_edges(self) -> T_obj_list:
-        def test(x: T_obj) -> bool:
-            return bool(x["orientation"] == "h")
-
-        return list(filter(test, self.edges))
-
-    @property
     def vertical_edges(self) -> T_obj_list:
         def test(x: T_obj) -> bool:
             return bool(x["orientation"] == "v")
 
         return list(filter(test, self.edges))
-
-    def to_json(
-        self,
-        stream: Optional[TextIO] = None,
-        object_types: Optional[List[str]] = None,
-        include_attrs: Optional[List[str]] = None,
-        exclude_attrs: Optional[List[str]] = None,
-        precision: Optional[int] = None,
-        indent: Optional[int] = None,
-    ) -> Optional[str]:
-
-        data = self.to_dict(object_types)
-
-        serialized = Serializer(
-            precision=precision,
-            include_attrs=include_attrs,
-            exclude_attrs=exclude_attrs,
-        ).serialize(data)
-
-        if stream is None:
-            return json.dumps(serialized, indent=indent)
-        else:
-            json.dump(serialized, stream, indent=indent)
-            return None
 
     def to_csv(
         self,
