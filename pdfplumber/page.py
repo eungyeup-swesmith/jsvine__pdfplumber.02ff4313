@@ -630,9 +630,9 @@ class Page(Container):
                 f"Only one of these arguments can be provided: resolution, width, height. You provided {num_specs}"  # noqa: E501
             )
         elif width is not None:
-            resolution = 72 * width / self.width
+            resolution = 72 / self.width
         elif height is not None:
-            resolution = 72 * height / self.height
+            resolution = 72 / self.height
 
         return PageImage(
             self,
