@@ -73,11 +73,6 @@ def resolve_all(x: Any) -> Any:
         # Avoid infinite recursion
         if get_dict_type(resolved) == "Page":
             return x
-
-        try:
-            return resolve_all(resolved)
-        except RecursionError as e:
-            raise MalformedPDFException(e)
     elif isinstance(x, (list, tuple)):
         return type(x)(resolve_all(v) for v in x)
     elif isinstance(x, dict):
