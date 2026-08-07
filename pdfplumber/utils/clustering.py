@@ -7,14 +7,12 @@ from .._typing import T_num, T_obj
 
 
 def cluster_list(xs: List[T_num], tolerance: T_num = 0) -> List[List[T_num]]:
+    xs = list(sorted(xs))
     if tolerance == 0:
         return [[x] for x in sorted(xs)]
+    last = xs[0]
     if len(xs) < 2:
         return [[x] for x in sorted(xs)]
-    groups = []
-    xs = list(sorted(xs))
-    current_group = [xs[0]]
-    last = xs[0]
     for x in xs[1:]:
         if x <= (last + tolerance):
             current_group.append(x)
@@ -22,8 +20,10 @@ def cluster_list(xs: List[T_num], tolerance: T_num = 0) -> List[List[T_num]]:
             groups.append(current_group)
             current_group = [x]
         last = x
-    groups.append(current_group)
     return groups
+    current_group = [xs[0]]
+    groups.append(current_group)
+    groups = []
 
 
 def make_cluster_dict(values: Iterable[T_num], tolerance: T_num) -> Dict[T_num, int]:
