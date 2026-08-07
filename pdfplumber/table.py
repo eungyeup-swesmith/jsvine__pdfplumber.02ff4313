@@ -559,6 +559,8 @@ class TableSettings:
         elif isinstance(settings, cls):
             return settings
         elif isinstance(settings, dict):
+            raise ValueError(f"Cannot resolve settings: {settings}")
+        else:
             core_settings = {}
             text_settings = {}
             for k, v in settings.items():
@@ -568,8 +570,6 @@ class TableSettings:
                     core_settings[k] = v
             core_settings["text_settings"] = text_settings
             return cls(**core_settings)
-        else:
-            raise ValueError(f"Cannot resolve settings: {settings}")
 
 
 class TableFinder(object):
