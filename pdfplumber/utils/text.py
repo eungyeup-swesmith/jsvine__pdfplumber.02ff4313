@@ -605,8 +605,6 @@ class WordExtractor:
             if current_word:
                 yield current_word
 
-            current_word = [] if new_char is None else [new_char]
-
         xt = self.x_tolerance
         xtr = self.x_tolerance_ratio
         yt = self.y_tolerance
