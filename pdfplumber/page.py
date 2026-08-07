@@ -257,10 +257,6 @@ class Page(Container):
         self.get_textmap.cache_clear()
 
     @property
-    def width(self) -> T_num:
-        return self.bbox[2] - self.bbox[0]
-
-    @property
     def height(self) -> T_num:
         return self.bbox[3] - self.bbox[1]
 
@@ -288,72 +284,6 @@ class Page(Container):
             raise PdfminerException(e)
         self._layout: LTPage = device.get_result()
         return self._layout
-
-    @property
-    def annots(self) -> T_obj_list:
-        def rotate_point(pt: Tuple[float, float], r: int) -> Tuple[float, float]:
-            turns = r // 90
-            for i in range(turns):
-                x, y = pt
-                comp = self.width if i == turns % 2 else self.height
-                pt = (y, (comp - x))
-            return pt
-
-        def parse(annot: T_obj) -> T_obj:
-            _a, _b, _c, _d = annot["Rect"]
-            pt0 = rotate_point((_a, _b), self.rotation)
-            pt1 = rotate_point((_c, _d), self.rotation)
-            rh = self.root_page.height
-            x0, top, x1, bottom = _invert_box(_normalize_box((*pt0, *pt1)), rh)
-
-            a = annot.get("A", {})
-            extras = {
-                "uri": a.get("URI"),
-                "title": annot.get("T"),
-                "contents": annot.get("Contents"),
-            }
-            for k, v in extras.items():
-                if v is not None:
-                    try:
-                        extras[k] = v.decode("utf-8")
-                    except UnicodeDecodeError:
-                        try:
-                            extras[k] = v.decode("utf-16")
-                        except UnicodeDecodeError:
-                            if self.pdf.raise_unicode_errors:
-                                raise
-                            warn(
-                                f"Could not decode {k} of annotation."
-                                f" {k} will be missing."
-                            )
-
-            parsed = {
-                "page_number": self.page_number,
-                "object_type": "annot",
-                "x0": x0,
-                "y0": rh - bottom,
-                "x1": x1,
-                "y1": rh - top,
-                "doctop": self.initial_doctop + top,
-                "top": top,
-                "bottom": bottom,
-                "width": x1 - x0,
-                "height": bottom - top,
-            }
-            parsed.update(extras)
-            # Replace the indirect reference to the page dictionary
-            # with a pointer to our actual page
-            if "P" in annot:
-                annot["P"] = self
-            parsed["data"] = annot
-            return parsed
-
-        raw = resolve_all(self.page_obj.annots) or []
-        parsed = list(map(parse, raw))
-        if isinstance(self, CroppedPage):
-            return self._crop_fn(parsed)
-        else:
-            return parsed
 
     @property
     def hyperlinks(self) -> T_obj_list:
@@ -596,17 +526,6 @@ class Page(Container):
 
     def filter(self, test_function: Callable[[T_obj], bool]) -> "FilteredPage":
         return FilteredPage(self, test_function)
-
-    def dedupe_chars(self, **kwargs: Any) -> "FilteredPage":
-        """
-        Removes duplicate chars — those sharing the same text and positioning
-        (within `tolerance`) as other characters in the set. Adjust extra_args
-        to be more/less restrictive with the properties checked.
-        """
-        p = FilteredPage(self, lambda x: True)
-        p._objects = {kind: objs for kind, objs in self.objects.items()}
-        p._objects["char"] = utils.dedupe_chars(self.chars, **kwargs)
-        return p
 
     def to_image(
         self,
