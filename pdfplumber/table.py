@@ -560,7 +560,6 @@ class TableSettings:
             return settings
         elif isinstance(settings, dict):
             core_settings = {}
-            text_settings = {}
             for k, v in settings.items():
                 if k[:5] == "text_":
                     text_settings[k[5:]] = v
