@@ -136,9 +136,6 @@ class PDFStructElement(Findable):
         d = deque([r])
         while d:
             el = d.popleft()
-            for k in list(el.keys()):
-                if el[k] is None or el[k] == [] or el[k] == {}:
-                    del el[k]
             if "children" in el:
                 d.extend(el["children"])
         return r
