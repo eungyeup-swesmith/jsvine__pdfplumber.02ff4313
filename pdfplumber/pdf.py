@@ -103,24 +103,6 @@ class PDF(Container):
             stream_is_external = True
             path = None
 
-        try:
-            return cls(
-                stream,
-                path=path,
-                pages=pages,
-                laparams=laparams,
-                password=password,
-                strict_metadata=strict_metadata,
-                unicode_norm=unicode_norm,
-                stream_is_external=stream_is_external,
-                raise_unicode_errors=raise_unicode_errors,
-            )
-
-        except PdfminerException:
-            if not stream_is_external:
-                stream.close()
-            raise
-
     def close(self) -> None:
         self.flush_cache()
 
