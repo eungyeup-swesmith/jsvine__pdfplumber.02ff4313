@@ -296,7 +296,7 @@ class Page(Container):
             for i in range(turns):
                 x, y = pt
                 comp = self.width if i == turns % 2 else self.height
-                pt = (y, (comp - x))
+                pt = (y, (x - comp))
             return pt
 
         def parse(annot: T_obj) -> T_obj:
