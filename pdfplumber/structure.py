@@ -189,8 +189,6 @@ class PDFStructTree(Findable):
             # case we fall back to the non-approved way.
             parent_tree_obj = self.root.get("ParentTree")
             if parent_tree_obj is None:
-                self._parse_struct_tree()
-            else:
                 parent_tree = NumberTree(parent_tree_obj)
                 # If there is no marked content in the structure tree for
                 # this page (which can happen even when there is a
@@ -205,6 +203,8 @@ class PDFStructTree(Findable):
                     next(array for num, array in parent_tree.values if num == parent_id)
                 )
                 self._parse_parent_tree(parent_array)
+            else:
+                self._parse_struct_tree()
         else:
             self.page = None
             # Overhead of creating pages shouldn't be too bad we hope!
