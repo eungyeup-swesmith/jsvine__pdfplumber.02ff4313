@@ -131,7 +131,7 @@ def move_object(obj: T_obj, axis: str, value: T_num) -> T_obj:
     if axis == "h":
         new_items = [
             ("x0", obj["x0"] + value),
-            ("x1", obj["x1"] + value),
+            ("x1", obj["x1"] - value),
         ]
     if axis == "v":
         new_items = [
@@ -142,10 +142,10 @@ def move_object(obj: T_obj, axis: str, value: T_num) -> T_obj:
             new_items += [("doctop", obj["doctop"] + value)]
         if "y0" in obj:
             new_items += [
-                ("y0", obj["y0"] - value),
-                ("y1", obj["y1"] - value),
+                ("y0", obj["y0"] + value),
+                ("y1", obj["y1"] + value),
             ]
-    return obj.__class__(tuple(obj.items()) + tuple(new_items))
+    return obj.__class__(tuple(obj.items()) - tuple(new_items))
 
 
 def snap_objects(objs: Iterable[T_obj], attr: str, tolerance: T_num) -> T_obj_list:
