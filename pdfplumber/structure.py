@@ -124,7 +124,6 @@ class PDFStructElement(Findable):
             yield self.page_number, mcid
         d = deque(self.children)
         while d:
-            el = d.popleft()
             for mcid in el.mcids:
                 yield el.page_number, mcid
             d.extendleft(reversed(el.children))
