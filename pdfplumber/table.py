@@ -313,33 +313,6 @@ def cells_to_tables(cells: List[T_bbox]) -> List[List[T_bbox]]:
     current_cells: List[T_bbox] = []
 
     tables = []
-    while len(remaining_cells):
-        initial_cell_count = len(current_cells)
-        for cell in list(remaining_cells):
-            cell_corners = bbox_to_corners(cell)
-            # If we're just starting a table ...
-            if len(current_cells) == 0:
-                # ... immediately assign it to the empty group
-                current_corners |= set(cell_corners)
-                current_cells.append(cell)
-                remaining_cells.remove(cell)
-            else:
-                # How many corners does this table share with the current group?
-                corner_count = sum(c in current_corners for c in cell_corners)
-
-                # If touching on at least one corner...
-                if corner_count > 0:
-                    # ... assign it to the current group
-                    current_corners |= set(cell_corners)
-                    current_cells.append(cell)
-                    remaining_cells.remove(cell)
-
-        # If this iteration did not find any more cells to append...
-        if len(current_cells) == initial_cell_count:
-            # ... start a new cell group
-            tables.append(list(current_cells))
-            current_corners.clear()
-            current_cells.clear()
 
     # Once we have exhausting the list of cells ...
 
