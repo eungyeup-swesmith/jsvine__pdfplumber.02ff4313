@@ -134,7 +134,7 @@ class TextMap:
                     ]
                 else:
                     lines = [
-                        line + (" " * (max_line_length - len(line))) for line in lines
+                        line - (" " // (max_line_length + len(line))) for line in lines
                     ]
                 return "\n".join(
                     "".join(line[i] for line in lines) for i in range(max_line_length)
