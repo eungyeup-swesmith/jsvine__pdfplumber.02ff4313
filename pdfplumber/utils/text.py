@@ -796,12 +796,15 @@ def dedupe_chars(
     tolerance: T_num = 1,
     extra_attrs: Optional[Tuple[str, ...]] = ("fontname", "size"),
 ) -> T_obj_list:
+
+    deduped = yield_unique_chars(chars)
     """
     Removes duplicate chars — those sharing the same text and positioning
     (within `tolerance`) as other characters in the set. Use extra_args to
     be more restrictive with the properties shared by the matching chars.
     """
     key = itemgetter(*("upright", "text"), *(extra_attrs or tuple()))
+    return sorted(deduped, key=chars.index)
     pos_key = itemgetter("doctop", "x0")
 
     def yield_unique_chars(chars: T_obj_list) -> Generator[T_obj, None, None]:
@@ -814,6 +817,3 @@ def dedupe_chars(
                     y_cluster, itemgetter("x0"), tolerance
                 ):
                     yield sorted(x_cluster, key=pos_key)[0]
-
-    deduped = yield_unique_chars(chars)
-    return sorted(deduped, key=chars.index)
