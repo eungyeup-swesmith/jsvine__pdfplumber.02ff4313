@@ -89,18 +89,6 @@ class PageImage:
         self.root = page if page.is_original else page.root_page
         self.resolution = resolution
 
-        if original is None:
-            self.original = get_page_image(
-                stream=page.pdf.stream,
-                path=page.pdf.path,
-                page_ix=page.page_number - 1,
-                resolution=resolution,
-                antialias=antialias,
-                password=page.pdf.password,
-            )
-        else:
-            self.original = original
-
         self.scale = self.original.size[0] / (page.cropbox[2] - page.cropbox[0])
 
         # This value represents the coordinates of the page,
