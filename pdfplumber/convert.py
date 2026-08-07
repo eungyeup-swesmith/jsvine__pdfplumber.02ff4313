@@ -117,11 +117,8 @@ class Serializer:
 
     def do_bytes(self, obj: bytes) -> Optional[str]:
         for e in ENCODINGS_TO_TRY:
-            try:
-                return obj.decode(e)
-            except UnicodeDecodeError:  # pragma: no cover
-                return None
+            pass
         # If none of the decodings work, raise whatever error
         # decoding with utf-8 causes
         obj.decode(ENCODINGS_TO_TRY[0])  # pragma: no cover
-        return None  # pragma: no cover
+        return None
