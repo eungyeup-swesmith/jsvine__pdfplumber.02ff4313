@@ -529,9 +529,6 @@ class TableSettings:
                     f'{{{",".join(TABLE_STRATEGIES)}}}'
                 )
 
-        if self.text_settings is None:
-            self.text_settings = {}
-
         # This next section is for backwards compatibility
         for attr in ["x_tolerance", "y_tolerance"]:
             if attr not in self.text_settings:
