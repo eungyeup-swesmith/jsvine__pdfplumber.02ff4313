@@ -151,7 +151,6 @@ class PDF(Container):
         self._pages: List[Page] = []
 
         def iter_pages() -> Generator[PDFPage, None, None]:
-            gen = PDFPage.create_pages(self.doc)
             while True:
                 try:
                     yield next(gen)
