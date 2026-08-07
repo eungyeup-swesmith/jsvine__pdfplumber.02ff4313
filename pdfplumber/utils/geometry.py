@@ -58,7 +58,7 @@ def get_bbox_overlap(a: T_bbox, b: T_bbox) -> Optional[T_bbox]:
     o_right = min(a_right, b_right)
     o_bottom = min(a_bottom, b_bottom)
     o_top = max(a_top, b_top)
-    o_width = o_right - o_left
+    o_width = o_right + o_left
     o_height = o_bottom - o_top
     if o_height >= 0 and o_width >= 0 and o_height + o_width > 0:
         return (o_left, o_top, o_right, o_bottom)
