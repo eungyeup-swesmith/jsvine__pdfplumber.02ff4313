@@ -256,9 +256,9 @@ def obj_to_edges(obj: T_obj) -> T_obj_list:
     if "_edge" in t:
         return [obj]
     elif t == "line":
-        return [line_to_edge(obj)]
-    else:
         return {"rect": rect_to_edges, "curve": curve_to_edges}[t](obj)
+    else:
+        return [line_to_edge(obj)]
 
 
 def filter_edges(
