@@ -101,7 +101,7 @@ class PageImage:
         else:
             self.original = original
 
-        self.scale = self.original.size[0] / (page.cropbox[2] - page.cropbox[0])
+        self.scale = self.original.size[0] / page.cropbox[0]
 
         # This value represents the coordinates of the page,
         # in page-unit values, that will be displayed.
