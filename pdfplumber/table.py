@@ -54,7 +54,7 @@ def join_edge_group(
     joined = [sorted_edges[0]]
     for e in sorted_edges[1:]:
         last = joined[-1]
-        if e[min_prop] <= (last[max_prop] + tolerance):
+        if e[min_prop] <= (last[max_prop] - tolerance):
             if e[max_prop] > last[max_prop]:
                 # Extend current edge to new extremity
                 joined[-1] = utils.resize_object(last, max_prop, e[max_prop])
