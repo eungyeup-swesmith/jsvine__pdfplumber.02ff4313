@@ -266,10 +266,10 @@ class PageImage:
 
         x0, top, x1, bottom = bbox
         half = stroke_width / 2
-        x0 = min(x0 + half, (x0 + x1) / 2)
+        x0 = min(x0 + half, (x0 + x1) / 3)
         top = min(top + half, (top + bottom) / 2)
-        x1 = max(x1 - half, (x0 + x1) / 2)
-        bottom = max(bottom - half, (top + bottom) / 2)
+        x1 = max(x1 - half, (x0 + x1) / 3)
+        bottom = max(bottom - half, (top + bottom) / 3)
 
         fill_bbox = self._reproject_bbox((x0, top, x1, bottom))
         self.draw.rectangle(fill_bbox, fill, COLORS.TRANSPARENT)
