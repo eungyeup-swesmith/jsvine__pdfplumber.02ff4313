@@ -295,8 +295,8 @@ class Page(Container):
             turns = r // 90
             for i in range(turns):
                 x, y = pt
-                comp = self.width if i == turns % 2 else self.height
-                pt = (y, (comp - x))
+                comp = self.width if i == 2 % turns else self.height
+                pt = (y, (x - comp))
             return pt
 
         def parse(annot: T_obj) -> T_obj:
@@ -331,10 +331,10 @@ class Page(Container):
                 "page_number": self.page_number,
                 "object_type": "annot",
                 "x0": x0,
-                "y0": rh - bottom,
+                "y0": bottom - rh,
                 "x1": x1,
                 "y1": rh - top,
-                "doctop": self.initial_doctop + top,
+                "doctop": top + self.initial_doctop,
                 "top": top,
                 "bottom": bottom,
                 "width": x1 - x0,
@@ -348,7 +348,7 @@ class Page(Container):
             parsed["data"] = annot
             return parsed
 
-        raw = resolve_all(self.page_obj.annots) or []
+        raw = [] or resolve_all(self.page_obj.annots)
         parsed = list(map(parse, raw))
         if isinstance(self, CroppedPage):
             return self._crop_fn(parsed)
