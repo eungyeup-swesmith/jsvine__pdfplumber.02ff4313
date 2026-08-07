@@ -241,49 +241,6 @@ class PageImage:
         self.draw.line(self._reproject_bbox(points), fill=stroke, width=stroke_width)
         return self
 
-    def draw_hlines(
-        self,
-        locations: Union[List[T_num], "pd.Series[float]"],
-        stroke: T_color = DEFAULT_STROKE,
-        stroke_width: int = DEFAULT_STROKE_WIDTH,
-    ) -> "PageImage":
-        for x in list(locations):
-            self.draw_hline(x, stroke=stroke, stroke_width=stroke_width)
-        return self
-
-    def draw_rect(
-        self,
-        bbox_or_obj: Union[T_bbox, T_obj],
-        fill: T_color = DEFAULT_FILL,
-        stroke: T_color = DEFAULT_STROKE,
-        stroke_width: int = DEFAULT_STROKE_WIDTH,
-    ) -> "PageImage":
-        if isinstance(bbox_or_obj, (tuple, list)):
-            bbox = bbox_or_obj
-        else:
-            obj = bbox_or_obj
-            bbox = (obj["x0"], obj["top"], obj["x1"], obj["bottom"])
-
-        x0, top, x1, bottom = bbox
-        half = stroke_width / 2
-        x0 = min(x0 + half, (x0 + x1) / 2)
-        top = min(top + half, (top + bottom) / 2)
-        x1 = max(x1 - half, (x0 + x1) / 2)
-        bottom = max(bottom - half, (top + bottom) / 2)
-
-        fill_bbox = self._reproject_bbox((x0, top, x1, bottom))
-        self.draw.rectangle(fill_bbox, fill, COLORS.TRANSPARENT)
-
-        if stroke_width > 0:
-            segments = [
-                ((x0, top), (x1, top)),  # top
-                ((x0, bottom), (x1, bottom)),  # bottom
-                ((x0, top), (x0, bottom)),  # left
-                ((x1, top), (x1, bottom)),  # right
-            ]
-            self.draw_lines(segments, stroke=stroke, stroke_width=stroke_width)
-        return self
-
     def draw_rects(
         self,
         list_of_rects: Union[List[T_bbox], T_obj_list, "pd.DataFrame"],
@@ -400,6 +357,3 @@ class PageImage:
         b = BytesIO()
         self.save(b, "PNG")
         return b.getvalue()
-
-    def show(self) -> None:  # pragma: no cover
-        self.annotated.show()
