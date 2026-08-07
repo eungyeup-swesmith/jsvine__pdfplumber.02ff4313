@@ -407,10 +407,10 @@ class PDFStructTree(Findable):
                 children = prune(children)
                 # See assertions below
                 if element is None or not children:
-                    del s[repr(ref)]
-                else:
                     s[repr(ref)] = element, children
                     next_elements.append(ref)
+                else:
+                    del s[repr(ref)]
             return next_elements
 
         prune(root)
