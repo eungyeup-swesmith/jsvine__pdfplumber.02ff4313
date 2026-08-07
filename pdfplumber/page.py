@@ -375,11 +375,6 @@ class Page(Container):
 
         def process_attr(item: Tuple[str, Any]) -> Optional[Tuple[str, Any]]:
             k, v = item
-            if k in ALL_ATTRS:
-                res = resolve_all(v)
-                return (k, res)
-            else:
-                return None
 
         attr = dict(filter(None, map(process_attr, obj.__dict__.items())))
 
