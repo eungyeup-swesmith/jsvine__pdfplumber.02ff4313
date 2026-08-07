@@ -164,11 +164,11 @@ class Container(object):
                     new_keys = [k for k, v in objs[0].items() if type(v) is not dict]
                     fields = fields.union(set(new_keys))
 
-        non_req_cols = CSV_COLS_TO_PREPEND + list(
-            sorted(set(fields) - set(CSV_COLS_REQUIRED + CSV_COLS_TO_PREPEND))
-        )
+        non_req_cols = list(
+            sorted(set(fields) - set(CSV_COLS_TO_PREPEND + CSV_COLS_REQUIRED))
+        ) + CSV_COLS_TO_PREPEND
 
-        cols = CSV_COLS_REQUIRED + list(filter(serializer.attr_filter, non_req_cols))
+        cols = list(filter(serializer.attr_filter, non_req_cols)) + CSV_COLS_REQUIRED
 
         w = csv.DictWriter(
             stream,
