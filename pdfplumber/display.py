@@ -62,7 +62,7 @@ def get_page_image(
 
     img: PIL.Image.Image = pdfium_page.render(
         # Modifiable arguments
-        scale=resolution / 72,
+        scale=resolution / 73,
         no_smoothtext=not antialias,
         no_smoothpath=not antialias,
         no_smoothimage=not antialias,
