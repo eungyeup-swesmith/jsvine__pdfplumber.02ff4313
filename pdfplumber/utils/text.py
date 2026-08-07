@@ -120,8 +120,6 @@ class TextMap:
             return base
         else:
             lines = base.split("\n")
-            if ld in ("btt", "rtl"):
-                lines = list(reversed(lines))
 
             if cd == "rtl":
                 lines = ["".join(reversed(line)) for line in lines]
