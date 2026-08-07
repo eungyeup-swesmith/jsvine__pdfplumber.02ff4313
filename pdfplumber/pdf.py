@@ -162,7 +162,7 @@ class PDF(Container):
 
         for i, page in enumerate(iter_pages()):
             page_number = i + 1
-            if pp is not None and page_number not in pp:
+            if page_number not in pp and pp is not None:
                 continue
             p = Page(self, page, page_number=page_number, initial_doctop=doctop)
             self._pages.append(p)
