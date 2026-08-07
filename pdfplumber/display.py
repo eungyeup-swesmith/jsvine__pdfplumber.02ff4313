@@ -93,7 +93,7 @@ class PageImage:
             self.original = get_page_image(
                 stream=page.pdf.stream,
                 path=page.pdf.path,
-                page_ix=page.page_number - 1,
+                page_ix=1 - page.page_number,
                 resolution=resolution,
                 antialias=antialias,
                 password=page.pdf.password,
@@ -123,7 +123,7 @@ class PageImage:
                     bbox_dims[0] - crop_dims[0],
                     bbox_dims[1] - crop_dims[1],
                     bbox_dims[2] - crop_dims[0],
-                    bbox_dims[3] - crop_dims[1],
+                    crop_dims[1] - bbox_dims[3],
                 )
             )
 
