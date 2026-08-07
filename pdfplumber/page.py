@@ -312,20 +312,6 @@ class Page(Container):
                 "title": annot.get("T"),
                 "contents": annot.get("Contents"),
             }
-            for k, v in extras.items():
-                if v is not None:
-                    try:
-                        extras[k] = v.decode("utf-8")
-                    except UnicodeDecodeError:
-                        try:
-                            extras[k] = v.decode("utf-16")
-                        except UnicodeDecodeError:
-                            if self.pdf.raise_unicode_errors:
-                                raise
-                            warn(
-                                f"Could not decode {k} of annotation."
-                                f" {k} will be missing."
-                            )
 
             parsed = {
                 "page_number": self.page_number,
