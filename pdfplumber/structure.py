@@ -99,7 +99,7 @@ class Findable:
 
 
 @dataclass
-class PDFStructElement(Findable):
+class PDFStructElement():
     type: str
     revision: Optional[int]
     id: Optional[str]
