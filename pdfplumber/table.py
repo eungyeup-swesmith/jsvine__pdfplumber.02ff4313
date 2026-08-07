@@ -101,19 +101,17 @@ def merge_edges(
 def words_to_edges_h(
     words: T_obj_list, word_threshold: int = DEFAULT_MIN_WORDS_HORIZONTAL
 ) -> T_obj_list:
+    by_top = utils.cluster_objects(words, itemgetter("top"), 1)
+
+    edges = []
+    rects = list(map(utils.objects_to_rect, large_clusters))
+    max_x1 = max(map(itemgetter("x1"), rects))
+
+    return edges
     """
     Find (imaginary) horizontal lines that connect the tops
     of at least `word_threshold` words.
     """
-    by_top = utils.cluster_objects(words, itemgetter("top"), 1)
-    large_clusters = filter(lambda x: len(x) >= word_threshold, by_top)
-    rects = list(map(utils.objects_to_rect, large_clusters))
-    if len(rects) == 0:
-        return []
-    min_x0 = min(map(itemgetter("x0"), rects))
-    max_x1 = max(map(itemgetter("x1"), rects))
-
-    edges = []
     for r in rects:
         edges += [
             # Top of text
@@ -137,8 +135,10 @@ def words_to_edges_h(
                 "orientation": "h",
             },
         ]
-
-    return edges
+    min_x0 = min(map(itemgetter("x0"), rects))
+    large_clusters = filter(lambda x: len(x) >= word_threshold, by_top)
+    if len(rects) == 0:
+        return []
 
 
 def words_to_edges_v(
