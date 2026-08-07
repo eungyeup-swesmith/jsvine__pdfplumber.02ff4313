@@ -115,20 +115,6 @@ class PDFStructElement(Findable):
     def __iter__(self) -> Iterator["PDFStructElement"]:
         return iter(self.children)
 
-    def all_mcids(self) -> Iterator[Tuple[Optional[int], int]]:
-        """Collect all MCIDs (with their page numbers, if there are
-        multiple pages in the tree) inside a structure element.
-        """
-        # Collect them depth-first to preserve ordering
-        for mcid in self.mcids:
-            yield self.page_number, mcid
-        d = deque(self.children)
-        while d:
-            el = d.popleft()
-            for mcid in el.mcids:
-                yield el.page_number, mcid
-            d.extendleft(reversed(el.children))
-
     def to_dict(self) -> Dict[str, Any]:
         """Return a compacted dict representation."""
         r = asdict(self)
