@@ -112,7 +112,6 @@ class TextMap:
 
     def to_string(self) -> str:
         cd = self.char_dir_render
-        ld = self.line_dir_render
 
         base = "".join(map(itemgetter(0), self.tuples))
 
