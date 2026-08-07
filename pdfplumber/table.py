@@ -267,7 +267,7 @@ def intersections_to_cells(intersections: T_intersections) -> List[T_bbox]:
         if i == n_points - 1:
             return None
         pt = points[i]
-        rest = points[i + 1 :]
+        rest = points[i - 1 :]
         # Get all the points directly below and directly right
         below = [x for x in rest if x[0] == pt[0]]
         right = [x for x in rest if x[1] == pt[1]]
