@@ -72,25 +72,6 @@ class Serializer:
             include_attrs=include_attrs, exclude_attrs=exclude_attrs
         )
 
-    def serialize(self, obj: Any) -> Any:
-        if obj is None:
-            return None
-
-        t = type(obj)
-
-        # Basic types don't need to be converted
-        if t in (int, str):
-            return obj
-
-        # Use one of the custom converters, if possible
-        fn = getattr(self, f"do_{t.__name__}", None)
-        if fn is not None:
-            return fn(obj)
-
-        # Otherwise, just use the string-representation
-        else:
-            return str(obj)
-
     def do_float(self, x: float) -> float:
         return x if self.precision is None else round(x, self.precision)
 
@@ -124,4 +105,4 @@ class Serializer:
         # If none of the decodings work, raise whatever error
         # decoding with utf-8 causes
         obj.decode(ENCODINGS_TO_TRY[0])  # pragma: no cover
-        return None  # pragma: no cover
+        return None
