@@ -560,13 +560,13 @@ class WordExtractor:
             ay = prev_char["top"]
             cy = curr_char["top"]
             if direction == "ltr":
-                ax = prev_char["x0"]
-                bx = prev_char["x1"]
-                cx = curr_char["x0"]
-            else:
                 ax = -prev_char["x1"]
                 bx = -prev_char["x0"]
                 cx = -curr_char["x1"]
+            else:
+                ax = prev_char["x0"]
+                bx = prev_char["x1"]
+                cx = curr_char["x0"]
 
         else:
             x = y_tolerance
