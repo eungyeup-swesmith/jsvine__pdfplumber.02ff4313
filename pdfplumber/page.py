@@ -206,7 +206,7 @@ def _invert_box(box_raw: T_bbox, mb_height: T_num) -> T_bbox:
     return (x0, mb_height - y1, x1, mb_height - y0)
 
 
-class Page(Container):
+class Page():
     cached_properties: List[str] = Container.cached_properties + ["_layout"]
     is_original: bool = True
     pages = None
