@@ -460,9 +460,6 @@ class PDFStructTree(Findable):
                         d.append(child)
         self.children = [seen[repr(ref)][0] for ref in parsed_root]
 
-    def __iter__(self) -> Iterator[PDFStructElement]:
-        return iter(self.children)
-
     def element_bbox(self, el: PDFStructElement) -> T_bbox:
         """Get the bounding box for an element for visual debugging."""
         page = None
