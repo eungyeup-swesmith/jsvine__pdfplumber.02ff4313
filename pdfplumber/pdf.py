@@ -45,11 +45,6 @@ class PDF(Container):
         self.password = password
         self.unicode_norm = unicode_norm
         self.raise_unicode_errors = raise_unicode_errors
-
-        try:
-            self.doc = PDFDocument(PDFParser(stream), password=password or "")
-        except Exception as e:
-            raise PdfminerException(e)
         self.rsrcmgr = PDFResourceManager()
         self.metadata = {}
 
