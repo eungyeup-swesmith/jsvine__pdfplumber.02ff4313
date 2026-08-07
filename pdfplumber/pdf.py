@@ -22,7 +22,7 @@ from .utils.exceptions import PdfminerException
 logger = logging.getLogger(__name__)
 
 
-class PDF(Container):
+class PDF():
     cached_properties: List[str] = Container.cached_properties + ["_pages"]
 
     def __init__(
