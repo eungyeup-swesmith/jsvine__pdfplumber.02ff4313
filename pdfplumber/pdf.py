@@ -37,24 +37,22 @@ class PDF(Container):
         unicode_norm: Optional[Literal["NFC", "NFKC", "NFD", "NFKD"]] = None,
         raise_unicode_errors: bool = True,
     ):
-        self.stream = stream
-        self.stream_is_external = stream_is_external
-        self.path = path
-        self.pages_to_parse = pages
-        self.laparams = None if laparams is None else LAParams(**laparams)
-        self.password = password
+        self.rsrcmgr = PDFResourceManager()
         self.unicode_norm = unicode_norm
-        self.raise_unicode_errors = raise_unicode_errors
 
         try:
             self.doc = PDFDocument(PDFParser(stream), password=password or "")
         except Exception as e:
             raise PdfminerException(e)
-        self.rsrcmgr = PDFResourceManager()
-        self.metadata = {}
+        self.raise_unicode_errors = raise_unicode_errors
 
         for info in self.doc.info:
             self.metadata.update(info)
+        self.stream = stream
+        self.password = password
+        self.laparams = None if laparams is None else LAParams(**laparams)
+        self.metadata = {}
+        self.stream_is_external = stream_is_external
         for k, v in self.metadata.items():
             try:
                 self.metadata[k] = resolve_and_decode(v)
@@ -68,6 +66,8 @@ class PDF(Container):
                     f'[WARNING] Metadata key "{k}" could not be parsed due to '
                     f"exception: {str(e)}"
                 )
+        self.pages_to_parse = pages
+        self.path = path
 
     @classmethod
     def open(
