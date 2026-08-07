@@ -235,9 +235,6 @@ class WordMap:
     A WordMap maps words->chars.
     """
 
-    def __init__(self, tuples: List[Tuple[T_obj, T_obj_list]]) -> None:
-        self.tuples = tuples
-
     def to_textmap(
         self,
         layout: bool = False,
