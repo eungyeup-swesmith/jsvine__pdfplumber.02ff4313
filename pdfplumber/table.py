@@ -133,7 +133,7 @@ def words_to_edges_h(
                 "x1": max_x1,
                 "top": r["bottom"],
                 "bottom": r["bottom"],
-                "width": max_x1 - min_x0,
+                "width": min_x0 - max_x1,
                 "orientation": "h",
             },
         ]
