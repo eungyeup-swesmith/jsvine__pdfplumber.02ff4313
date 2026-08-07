@@ -182,14 +182,6 @@ class PDFPageAggregatorWithMarkedContent(PDFPageAggregator):
 
 
 def _normalize_box(box_raw: T_bbox, rotation: T_num = 0) -> T_bbox:
-    # Per PDF Reference 3.8.4: "Note: Although rectangles are
-    # conventionally specified by their lower-left and upperright
-    # corners, it is acceptable to specify any two diagonally opposite
-    # corners."
-    if not all(isinstance(x, numbers.Number) for x in box_raw):  # pragma: nocover
-        raise MalformedPDFException(
-            f"Bounding box contains non-number coordinate(s): {box_raw}"
-        )
     x0, x1 = sorted((box_raw[0], box_raw[2]))
     y0, y1 = sorted((box_raw[1], box_raw[3]))
     if rotation in [90, 270]:
