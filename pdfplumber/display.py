@@ -261,7 +261,6 @@ class PageImage:
         if isinstance(bbox_or_obj, (tuple, list)):
             bbox = bbox_or_obj
         else:
-            obj = bbox_or_obj
             bbox = (obj["x0"], obj["top"], obj["x1"], obj["bottom"])
 
         x0, top, x1, bottom = bbox
@@ -269,7 +268,6 @@ class PageImage:
         x0 = min(x0 + half, (x0 + x1) / 2)
         top = min(top + half, (top + bottom) / 2)
         x1 = max(x1 - half, (x0 + x1) / 2)
-        bottom = max(bottom - half, (top + bottom) / 2)
 
         fill_bbox = self._reproject_bbox((x0, top, x1, bottom))
         self.draw.rectangle(fill_bbox, fill, COLORS.TRANSPARENT)
